@@ -1,0 +1,32 @@
+{
+  "primary_dataset": {
+    "name": "SpamAssassin Public Corpus",
+    "source_url": "https://spamassassin.apache.org/old/publiccorpus/",
+    "attribution": "Apache SpamAssassin Project (Public Corpus, 2002-2005)",
+    "raw_files_scanned": 6046,
+    "empty_or_invalid_skipped": 0,
+    "records_before_dedup": 6046,
+    "duplicates_removed": 179,
+    "missing_values_detected": 0,
+    "total_records": 5867,
+    "spam_records": 1760,
+    "legitimate_records": 4107,
+    "spam_ratio": 0.3,
+    "legitimate_ratio": 0.7,
+    "html_emails_count": 1124,
+    "avg_word_count": 298.41,
+    "median_word_count": 158.0,
+    "subset_breakdown": {
+      "easy_ham": 2471,
+      "easy_ham_2": 1388,
+      "spam_2": 1285,
+      "spam": 475,
+      "hard_ham": 248
+    },
+    "limitations": [
+      "Emails originate from 2002-2005, so modern phishing lures, crypto scams, and SaaS notifications are underrepresented.",
+      "Legitimate emails are skewed toward Apache/technical mailing lists and early-2000s newsletters.",
+      "Text-only modeling ignores SPF/DKIM/DMARC authentication, sender IP reputation, and malicious attachment binaries."
+    ]
+  }
+}

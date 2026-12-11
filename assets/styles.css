@@ -1,0 +1,448 @@
+/* SmartMail AI — Cybersecurity SaaS Glassmorphism Theme */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+  --bg-midnight: #040814;
+  --bg-deep: #070e26;
+  --surface-glass: rgba(12, 21, 50, 0.72);
+  --surface-glass-strong: rgba(15, 26, 62, 0.88);
+  --border-neon: rgba(56, 189, 248, 0.24);
+  --border-glow: rgba(129, 140, 248, 0.45);
+  --accent-cyan: #22d3ee;
+  --accent-blue: #38bdf8;
+  --accent-indigo: #6366f1;
+  --accent-purple: #a855f7;
+  --status-spam: #ef4444;
+  --status-ham: #10b981;
+  --status-warn: #f59e0b;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+}
+
+/* Main App Canvas with Animated Gradient Backdrop */
+[data-testid="stAppViewContainer"] {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.12), transparent 38%),
+    radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.14), transparent 42%),
+    radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.10), transparent 45%),
+    linear-gradient(160deg, #030712 0%, #070e26 52%, #050918 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+[data-testid="stHeader"] {
+  background: rgba(4, 8, 20, 0.55);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+}
+
+/* Sidebar Styling */
+[data-testid="stSidebar"] {
+  background: linear-gradient(180deg, rgba(6, 12, 32, 0.96) 0%, rgba(9, 16, 42, 0.98) 100%);
+  border-right: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+[data-testid="stSidebar"] * {
+  color: var(--text-primary);
+}
+
+/* Sidebar Radio Navigation Pills */
+div[data-testid="stSidebar"] div[role="radiogroup"] > label {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(56, 189, 248, 0.14);
+  border-radius: 12px;
+  padding: 0.55rem 0.85rem;
+  margin-bottom: 0.42rem;
+  transition: all 0.22s ease;
+  cursor: pointer;
+}
+
+div[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
+  border-color: rgba(34, 211, 238, 0.55);
+  background: rgba(30, 41, 82, 0.72);
+  transform: translateX(3px);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.14);
+}
+
+div[data-testid="stSidebar"] div[role="radiogroup"] > label[data-checked="true"],
+div[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.22), rgba(99, 102, 241, 0.24));
+  border-color: rgba(34, 211, 238, 0.7);
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.22);
+}
+
+/* Typography */
+h1, h2, h3 {
+  font-family: 'Space Grotesk', 'Inter', sans-serif !important;
+  letter-spacing: -0.02em;
+}
+
+code, pre {
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+/* Keyframe Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 24px rgba(34, 211, 238, 0.25), 0 0 48px rgba(168, 85, 247, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 36px rgba(34, 211, 238, 0.45), 0 0 70px rgba(168, 85, 247, 0.30);
+  }
+}
+
+@keyframes floatParticle {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-16px) translateX(8px);
+    opacity: 0.85;
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(500%);
+    opacity: 0;
+  }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Hero Banner */
+.hero-shell {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(11, 22, 56, 0.88), rgba(19, 17, 56, 0.84), rgba(8, 28, 58, 0.90));
+  background-size: 200% 200%;
+  animation: fadeInUp 0.65s ease-out, gradientShift 14s ease infinite;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 22px;
+  padding: 2.2rem 2.4rem;
+  margin-bottom: 1.6rem;
+  box-shadow: 0 20px 55px rgba(2, 6, 23, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.14);
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  color: #67e8f9;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+
+.hero-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.9rem, 3.2vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.75rem 0;
+  background: linear-gradient(90deg, #f8fafc 0%, #67e8f9 45%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  color: #cbd5e1;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  max-width: 780px;
+  margin: 0;
+}
+
+.logo-glow-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  padding: 0.55rem;
+  background: rgba(8, 16, 40, 0.75);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  animation: pulseGlow 4.5s ease-in-out infinite;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(1px);
+  animation: floatParticle 6s ease-in-out infinite;
+}
+
+.particle-1 {
+  width: 10px; height: 10px;
+  top: 18%; right: 12%;
+  background: rgba(34, 211, 238, 0.55);
+}
+
+.particle-2 {
+  width: 14px; height: 14px;
+  bottom: 20%; right: 24%;
+  background: rgba(168, 85, 247, 0.45);
+  animation-delay: 1.8s;
+}
+
+.particle-3 {
+  width: 7px; height: 7px;
+  top: 32%; right: 34%;
+  background: rgba(56, 189, 248, 0.55);
+  animation-delay: 3.1s;
+}
+
+/* Glassmorphic Metric & Dashboard Cards */
+.glass-card {
+  background: var(--surface-glass);
+  border: 1px solid var(--border-neon);
+  border-radius: 16px;
+  padding: 1.25rem 1.35rem;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.48);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.glass-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(34, 211, 238, 0.52);
+  box-shadow: 0 18px 42px rgba(2, 6, 23, 0.65), 0 0 24px rgba(34, 211, 238, 0.14);
+}
+
+.metric-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.metric-value {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.15;
+}
+
+.metric-delta {
+  font-size: 0.82rem;
+  color: #67e8f9;
+  margin-top: 0.35rem;
+}
+
+/* Scanner Wrapper for Email Analyzer */
+.scanner-box {
+  position: relative;
+  overflow: hidden;
+  background: rgba(10, 18, 44, 0.8);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 18px;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.scanner-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #22d3ee, #a855f7, transparent);
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.8);
+  animation: scanSweep 3.8s linear infinite;
+  pointer-events: none;
+}
+
+/* Result Cards: SPAM (Red) vs NOT SPAM (Green) */
+.result-card-spam {
+  background: linear-gradient(135deg, rgba(69, 10, 10, 0.82), rgba(30, 10, 24, 0.88));
+  border: 1.5px solid rgba(239, 68, 68, 0.68);
+  border-radius: 18px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 0 36px rgba(239, 68, 68, 0.24);
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.result-card-ham {
+  background: linear-gradient(135deg, rgba(6, 78, 59, 0.78), rgba(9, 32, 46, 0.88));
+  border: 1.5px solid rgba(16, 185, 129, 0.68);
+  border-radius: 18px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 0 36px rgba(16, 185, 129, 0.22);
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.verdict-pill-spam {
+  display: inline-block;
+  background: rgba(239, 68, 68, 0.22);
+  border: 1px solid rgba(248, 113, 113, 0.7);
+  color: #fecaca;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+}
+
+.verdict-pill-ham {
+  display: inline-block;
+  background: rgba(16, 185, 129, 0.22);
+  border: 1px solid rgba(52, 211, 153, 0.7);
+  color: #a7f3d0;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+}
+
+/* Feature Tokens */
+.token-chip-spam {
+  display: inline-block;
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  color: #fca5a5;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  margin: 0.22rem;
+}
+
+.token-chip-ham {
+  display: inline-block;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  margin: 0.22rem;
+}
+
+/* Pipeline Step Cards for How It Works */
+.pipeline-step {
+  background: rgba(12, 22, 54, 0.78);
+  border: 1px solid rgba(99, 102, 241, 0.32);
+  border-radius: 16px;
+  padding: 1.15rem 1.25rem;
+  height: 100%;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.pipeline-step:hover {
+  transform: translateY(-3px);
+  border-color: rgba(34, 211, 238, 0.6);
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #22d3ee, #6366f1);
+  color: #030712;
+  font-weight: 800;
+  font-size: 0.85rem;
+  margin-bottom: 0.55rem;
+}
+
+/* Buttons & Inputs */
+.stButton > button {
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: linear-gradient(135deg, rgba(14, 116, 144, 0.45), rgba(79, 70, 229, 0.45));
+  color: #f8fafc;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.stButton > button:hover {
+  border-color: #22d3ee;
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.32);
+  transform: translateY(-1px);
+}
+
+.stButton > button[kind="primary"] {
+  background: linear-gradient(135deg, #06b6d4 0%, #4f46e5 60%, #9333ea 100%);
+  border: none;
+  color: #ffffff;
+}
+
+.stTextInput input,
+.stTextArea textarea,
+.stSelectbox div[data-baseweb="select"] > div {
+  background-color: rgba(8, 15, 38, 0.85) !important;
+  border: 1px solid rgba(56, 189, 248, 0.28) !important;
+  border-radius: 12px !important;
+  color: #f8fafc !important;
+}
+
+.stTextInput input:focus,
+.stTextArea textarea:focus {
+  border-color: #22d3ee !important;
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.25) !important;
+}
+
+/* Disclaimer Banner */
+.notice-banner {
+  background: rgba(245, 158, 11, 0.10);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 12px;
+  padding: 0.85rem 1.05rem;
+  color: #fde68a;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-shell,
+  .glass-card,
+  .logo-glow-box,
+  .particle,
+  .scanner-beam,
+  .result-card-spam,
+  .result-card-ham {
+    animation: none !important;
+    transition: none !important;
+  }
+}

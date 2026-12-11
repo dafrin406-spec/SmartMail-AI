@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Datasets (raw archives and processed CSVs - re-generated via scripts)
+data/raw/*.tar.bz2
+data/raw/*.tar.gz
+data/raw/*.zip
+data/raw/spamassassin/
+data/raw/enron/
+data/processed/*.csv
+data/processed/*.parquet
+
+# Trained models (re-generated via python -m src.train_model)
+models/*.joblib
+models/*.pkl
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
